@@ -1,0 +1,155 @@
+---
+layout: default
+---
+
+{% assign profile = site.data.profile %}
+{% assign projects = site.projects | sort: "sort_order" %}
+{% assign sections = site.sections | sort: "order" %}
+
+<main id="main">
+  <section id="top" class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">{{ profile.headline }}</p>
+      <h1>
+        {{ profile.name_zh | default: profile.name }}
+        {% if profile.name_zh and profile.name_zh != profile.name %}
+          <span>{{ profile.name }}</span>
+        {% endif %}
+      </h1>
+      <p class="hero-summary">{{ profile.summary }}</p>
+      <div class="hero-actions" aria-label="外部链接">
+        <a class="action-link primary" href="mailto:{{ profile.email }}">Email</a>
+        {% for link in profile.links %}
+          {% if link.url and link.url != "#" %}
+            <a class="action-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="identity-panel" aria-label="个人摘要">
+      <img class="avatar" src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }} 头像">
+      <dl class="identity-list">
+        <div>
+          <dt>邮箱</dt>
+          <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+        </div>
+        <div>
+          <dt>所在地</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        <div>
+          <dt>研究方向</dt>
+          <dd>{{ profile.research_interests | join: " / " }}</dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="about" class="section section-split">
+    <div class="section-heading">
+      <p class="eyebrow">Profile</p>
+      <h2>个人信息</h2>
+      <p>把身份、经历和研究方向压缩在一个屏幕内，适合快速浏览，也方便在面试开场时建立上下文。</p>
+    </div>
+
+    <div class="profile-columns">
+      <section class="info-block" aria-labelledby="research-title">
+        <h3 id="research-title">研究方向</h3>
+        <div class="tag-list">
+          {% for interest in profile.research_interests %}
+            <span>{{ interest }}</span>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="info-block" aria-labelledby="education-title">
+        <h3 id="education-title">教育经历</h3>
+        <div class="timeline">
+          {% for item in profile.education %}
+            <article class="timeline-item">
+              <span>{{ item.period }}</span>
+              <h4>{{ item.school }}</h4>
+              <p>{{ item.degree }}</p>
+              {% if item.details %}
+                <ul>
+                  {% for detail in item.details %}
+                    <li>{{ detail }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="info-block" aria-labelledby="experience-title">
+        <h3 id="experience-title">实习经历</h3>
+        <div class="timeline">
+          {% for item in profile.experience %}
+            <article class="timeline-item">
+              <span>{{ item.period }}</span>
+              <h4>{{ item.organization }}</h4>
+              <p>{{ item.role }}</p>
+              {% if item.details %}
+                <ul>
+                  {% for detail in item.details %}
+                    <li>{{ detail }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-bar">
+      <div>
+        <p class="eyebrow">Selected Work</p>
+        <h2>项目经历</h2>
+      </div>
+      <a class="text-link" href="{{ '/projects/' | relative_url }}">查看全部</a>
+    </div>
+
+    <div class="project-grid" aria-label="精选项目">
+      {% for project in projects limit: 4 %}
+        {% unless project.published == false %}
+          {% include project-card.html project=project %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% for section in sections %}
+    {% unless section.published == false %}
+      <section id="{{ section.slug | default: section.title | slugify }}" class="section prose-section">
+        <div class="section-heading">
+          <p class="eyebrow">{{ section.eyebrow | default: "More" }}</p>
+          <h2>{{ section.title }}</h2>
+        </div>
+        <div class="prose">
+          {{ section.content }}
+        </div>
+      </section>
+    {% endunless %}
+  {% endfor %}
+
+  <section id="contact" class="section contact-section">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>联系</h2>
+      <p>欢迎通过邮件或 GitHub 联系我，交流研究、项目合作或面试相关问题。</p>
+    </div>
+    <div class="contact-actions">
+      <a class="action-link primary" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      {% for link in profile.links %}
+        {% if link.url and link.url != "#" %}
+          <a class="action-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</main>

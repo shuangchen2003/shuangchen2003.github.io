@@ -1,0 +1,23 @@
+---
+layout: default
+title: "项目经历"
+permalink: /projects/
+---
+
+{% assign projects = site.projects | sort: "sort_order" %}
+
+<main class="page-shell">
+  <header class="page-header">
+    <p class="eyebrow">Projects</p>
+    <h1>项目经历</h1>
+    <p>这里汇总适合展开讲解的项目。每个项目都可以通过 Markdown 单独维护，便于后续持续补充细节。</p>
+  </header>
+
+  <section class="project-grid" aria-label="项目列表">
+    {% for project in projects %}
+      {% unless project.published == false %}
+        {% include project-card.html project=project %}
+      {% endunless %}
+    {% endfor %}
+  </section>
+</main>

@@ -1,0 +1,31 @@
+{% assign project = include.project %}
+
+<article class="project-card">
+  {% if project.cover %}
+    <a class="project-card-media" href="{{ project.url | relative_url }}" aria-label="打开 {{ project.title }}">
+      <img src="{{ project.cover | relative_url }}" alt="{{ project.title }} 项目图">
+    </a>
+  {% endif %}
+  <div class="project-card-body">
+    <div class="project-card-meta">
+      <span>{{ project.period }}</span>
+      {% if project.status %}
+        <span>{{ project.status }}</span>
+      {% endif %}
+    </div>
+    <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+    {% if project.subtitle %}
+      <p class="project-card-subtitle">{{ project.subtitle }}</p>
+    {% endif %}
+    {% if project.summary %}
+      <p>{{ project.summary }}</p>
+    {% endif %}
+    {% if project.tags %}
+      <div class="tag-list">
+        {% for tag in project.tags %}
+          <span>{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</article>

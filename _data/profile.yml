@@ -1,0 +1,50 @@
+name: "Shuang Chen"
+name_zh: "Shuang Chen"
+initials: "SC"
+headline: "个人学术主页"
+email: "your.email@example.com"
+location: "China"
+avatar: "/assets/img/avatar.svg"
+updated: "2026-06"
+
+summary: >
+  这里放一段 2-3 句话的个人介绍：当前身份、核心研究方向，以及你希望访问者最快记住的能力。
+  主页会把基础信息和项目经历组织成适合浏览、也适合面试讲解的结构。
+
+research_interests:
+  - "多模态智能体"
+  - "视觉语言模型"
+  - "大模型评测"
+  - "自动化任务执行"
+
+education:
+  - school: "学校名称"
+    degree: "专业 / 学位"
+    period: "2022 - 至今"
+    details:
+      - "GPA、排名、相关课程或导师信息可放在这里。"
+
+experience:
+  - organization: "公司或实验室名称"
+    role: "研究实习生 / 算法实习生"
+    period: "2025.06 - 2025.09"
+    details:
+      - "用一句话说明你负责的方向、产出和影响。"
+
+links:
+  - label: "GitHub"
+    url: "https://github.com/shuangchen2003"
+  - label: "Google Scholar"
+    url: "#"
+  - label: "CV"
+    url: "#"
+
+nav:
+  - label: "概览"
+    url: "/#top"
+  - label: "个人信息"
+    url: "/#about"
+  - label: "项目经历"
+    url: "/#projects"
+  - label: "联系"
+    url: "/#contact"

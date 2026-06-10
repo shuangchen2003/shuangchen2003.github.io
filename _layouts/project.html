@@ -1,0 +1,82 @@
+---
+layout: default
+---
+
+<main id="main" class="project-page">
+  <a class="text-link back-link" href="{{ '/#projects' | relative_url }}">返回项目列表</a>
+
+  <header class="project-hero">
+    <div>
+      <p class="eyebrow">{{ page.period }}{% if page.role %} · {{ page.role }}{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}
+        <p class="project-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.summary %}
+        <p class="project-summary">{{ page.summary }}</p>
+      {% endif %}
+      {% if page.tags %}
+        <div class="tag-list">
+          {% for tag in page.tags %}
+            <span>{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% if page.cover %}
+      <img class="project-cover" src="{{ page.cover | relative_url }}" alt="{{ page.title }} 项目图">
+    {% endif %}
+  </header>
+
+  <section class="project-brief" aria-label="项目摘要">
+    {% if page.problem %}
+      <article>
+        <span>Problem</span>
+        <h2>问题</h2>
+        <p>{{ page.problem }}</p>
+      </article>
+    {% endif %}
+    {% if page.approach %}
+      <article>
+        <span>Approach</span>
+        <h2>方法</h2>
+        <p>{{ page.approach }}</p>
+      </article>
+    {% endif %}
+    {% if page.impact %}
+      <article>
+        <span>Impact</span>
+        <h2>结果</h2>
+        <p>{{ page.impact }}</p>
+      </article>
+    {% endif %}
+  </section>
+
+  {% if page.talking_points %}
+    <section class="talk-track">
+      <div>
+        <p class="eyebrow">Interview Track</p>
+        <h2>讲解线索</h2>
+      </div>
+      <ol>
+        {% for point in page.talking_points %}
+          <li>{{ point }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if page.links %}
+    <section class="project-links" aria-label="项目链接">
+      {% for link in page.links %}
+        {% if link.url and link.url != "#" %}
+          <a class="action-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+        {% endif %}
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <article class="prose project-content">
+    {{ content }}
+  </article>
+</main>
