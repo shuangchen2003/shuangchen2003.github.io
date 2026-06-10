@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Page Workflow"
+  short_description: "Create Jekyll project pages from drafts"
+  default_prompt: "Use $project-page-workflow to create or polish a homepage project page from a local draft."

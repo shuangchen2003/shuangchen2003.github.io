@@ -5,12 +5,21 @@ layout: default
 <main id="main" class="project-page">
   <a class="text-link back-link" href="{{ '/#projects' | relative_url }}">返回项目列表</a>
 
-  <header class="project-hero">
+  <header class="project-hero{% unless page.cover %} project-hero-plain{% endunless %}">
     <div>
       <p class="eyebrow">{{ page.period }}{% if page.role %} · {{ page.role }}{% endif %}</p>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}
         <p class="project-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.links %}
+        <div class="project-hero-links" aria-label="项目链接">
+          {% for link in page.links %}
+            {% if link.url and link.url != "#" %}
+              <a class="action-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
       {% endif %}
       {% if page.summary %}
         <p class="project-summary">{{ page.summary }}</p>
@@ -52,7 +61,7 @@ layout: default
     {% endif %}
   </section>
 
-  {% if page.talking_points %}
+  {% if page.show_talking_points and page.talking_points %}
     <section class="talk-track">
       <div>
         <p class="eyebrow">Interview Track</p>
@@ -63,16 +72,6 @@ layout: default
           <li>{{ point }}</li>
         {% endfor %}
       </ol>
-    </section>
-  {% endif %}
-
-  {% if page.links %}
-    <section class="project-links" aria-label="项目链接">
-      {% for link in page.links %}
-        {% if link.url and link.url != "#" %}
-          <a class="action-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
-        {% endif %}
-      {% endfor %}
     </section>
   {% endif %}
 

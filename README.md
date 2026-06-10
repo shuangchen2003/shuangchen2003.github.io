@@ -14,6 +14,28 @@
 
 头像建议放在 `assets/img/avatar.jpg` 或 `assets/img/avatar.png`，然后把 `_data/profile.yml` 里的 `avatar` 改成对应路径。
 
+## 本地编译与预览
+
+第一次运行前安装依赖：
+
+```bash
+bundle install --path vendor/bundle
+```
+
+编译静态文件：
+
+```bash
+scripts/build.sh
+```
+
+本地预览：
+
+```bash
+scripts/serve.sh
+```
+
+然后打开 `http://127.0.0.1:4000`。
+
 ## 新增项目
 
 在 `_projects/` 下新增一个 Markdown 文件，例如：

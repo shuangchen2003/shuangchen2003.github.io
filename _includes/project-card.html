@@ -1,6 +1,6 @@
 {% assign project = include.project %}
 
-<article class="project-card">
+<article class="project-card{% unless project.cover %} project-card-plain{% endunless %}">
   {% if project.cover %}
     <a class="project-card-media" href="{{ project.url | relative_url }}" aria-label="打开 {{ project.title }}">
       <img src="{{ project.cover | relative_url }}" alt="{{ project.title }} 项目图">

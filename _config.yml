@@ -35,5 +35,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - scripts
+  - local/
+  - local/**
+  - .bundle
   - vendor
   - node_modules

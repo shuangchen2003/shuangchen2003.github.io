@@ -3,7 +3,7 @@ layout: default
 ---
 
 {% assign profile = site.data.profile %}
-{% assign projects = site.projects | sort: "sort_order" %}
+{% assign projects = site.projects | where_exp: "project", "project.published != false" | sort: "sort_order" | reverse %}
 {% assign sections = site.sections | sort: "order" %}
 
 <main id="main">
@@ -30,17 +30,23 @@ layout: default
     <aside class="identity-panel" aria-label="个人摘要">
       <img class="avatar" src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }} 头像">
       <dl class="identity-list">
-        <div>
+        <div class="identity-row identity-email">
           <dt>邮箱</dt>
           <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
         </div>
-        <div>
+        <div class="identity-row">
           <dt>所在地</dt>
           <dd>{{ profile.location }}</dd>
         </div>
-        <div>
+        <div class="identity-row identity-interests">
           <dt>研究方向</dt>
-          <dd>{{ profile.research_interests | join: " / " }}</dd>
+          <dd>
+            <ul class="identity-interest-list">
+              {% for interest in profile.research_interests %}
+                <li>{{ interest }}</li>
+              {% endfor %}
+            </ul>
+          </dd>
         </div>
       </dl>
     </aside>
@@ -50,7 +56,6 @@ layout: default
     <div class="section-heading">
       <p class="eyebrow">Profile</p>
       <h2>个人信息</h2>
-      <p>把身份、经历和研究方向压缩在一个屏幕内，适合快速浏览，也方便在面试开场时建立上下文。</p>
     </div>
 
     <div class="profile-columns">
@@ -141,10 +146,9 @@ layout: default
     <div>
       <p class="eyebrow">Contact</p>
       <h2>联系</h2>
-      <p>欢迎通过邮件或 GitHub 联系我，交流研究、项目合作或面试相关问题。</p>
     </div>
     <div class="contact-actions">
-      <a class="action-link primary" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <a class="action-link primary" href="mailto:{{ profile.email }}">Email</a>
       {% for link in profile.links %}
         {% if link.url and link.url != "#" %}
           <a class="action-link" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
